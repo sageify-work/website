@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000049">
+  <title>העמוד לא נמצא | Sageify</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root { color-scheme: light; font-family: Heebo, Arial, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; color: #000049; background: linear-gradient(145deg, #f0f9fa, #fff 60%, #effcf4); }
+    main { width: min(100%, 550px); padding: clamp(28px, 5vw, 55px); text-align: center; background: #fff; border: 1px solid #d4e6ec; border-radius: 23px; box-shadow: 0 15px 60px rgba(0, 0, 73, .09); }
+    .logo { display: block; margin: 0 auto 20px; width: 62px; height: 72px; object-fit: contain; }
+    .brand { font-weight: 900; font-size: 28px; line-height: 1; margin: 0 0 27px; }
+    .brand em { color: #18be91; font-style: normal; }
+    h1 { font-size: clamp(26px, 5vw, 37px); margin: 0 0 12px; }
+    p { color: #4f6576; line-height: 1.65; margin: 0 0 26px; }
+    a { color: #000049; }
+    .home { display: inline-flex; align-items: center; justify-content: center; padding: 14px 30px; border-radius: 13px; font-weight: 800; background: linear-gradient(110deg, #25e4a1, #e9ff27); text-decoration: none; }
+    a:focus-visible { outline: 3px solid #006a91; outline-offset: 4px; }
+  </style>
+  <script>
+    (function () {
+      'use strict';
+      // GitHub Pages serves missing URLs using 404.html. This browser fallback
+      // redirects only institution assessment URLs; it is NOT an HTTP 301/302.
+      // For HTTP redirects (also for clients without JavaScript), configure the
+      // Cloudflare Redirect Rule documented in ROUTING_SETUP.md.
+      var match = window.location.pathname.match(/^\/i\/([^/]+)\/assessment\/?$/i);
+      if (match) {
+        var target = new URL('https://app.sageify.work');
+        target.pathname = '/i/' + match[1] + '/assessment';
+        target.search = window.location.search;
+        target.hash = window.location.hash;
+        window.location.replace(target.href);
+        return;
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        var preferred = null;
+        try { preferred = window.localStorage.getItem('sageify.siteLanguage'); } catch (_) {}
+        if (preferred !== 'en' && preferred !== 'he') {
+          preferred = /^(he|iw)(-|$)/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'he') ? 'he' : 'en';
+        }
+        if (preferred !== 'en') return;
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+        document.title = 'Page not found | Sageify';
+        document.getElementById('missing-title').textContent = 'Page not found';
+        document.getElementById('missing-description').textContent = 'The link might be incorrect or the page may have moved.';
+        document.getElementById('home-link').textContent = 'Back to Sageify';
+      });
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <img class="logo" src="/sageify-owl.svg" width="62" height="72" alt="">
+    <div class="brand" dir="ltr">Sageify<em>.</em></div>
+    <h1 id="missing-title">העמוד לא נמצא</h1>
+    <p id="missing-description">ייתכן שהכתובת אינה נכונה או שהעמוד הועבר לכתובת אחרת.</p>
+    <a class="home" id="home-link" href="/">חזרה ל־Sageify</a>
+  </main>
+</body>
+</html>
